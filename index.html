@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Leave Your Luggage — Zvartnots Airport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-outer: #e9edf2;
+      --bg-screen: #f7f9fc;
+      --white: #ffffff;
+      --navy: #0c2340;
+      --navy-hover: #14345c;
+      --blue-soft: #eef5ff;
+      --blue-accent: #2b6cb0;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --red-text: #dc2626;
+      --red-border: #fca5a5;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Mobile App Container */
+    .phone-frame {
+      width: 100%;
+      max-width: 414px;
+      min-height: 100vh;
+      background: var(--bg-screen);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 540px) {
+      body {
+        padding: 24px 12px;
+      }
+      .phone-frame {
+        min-height: 820px;
+        max-height: 860px;
+        border-radius: 42px;
+        border: 8px solid #111827;
+        box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22);
+      }
+    }
+
+    /* Top Language Pill (Subtle) */
+    .top-bar-mini {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 18px 0;
+      background: transparent;
+      z-index: 20;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* Screens Viewport */
+    .screens {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding-bottom: 84px;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SCREEN 1: HOME ================= */
+    .home-header {
+      text-align: center;
+      padding: 12px 24px 18px;
+    }
+
+    .zvartnots-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .zvartnots-logo span.plane {
+      font-size: 20px;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .zvartnots-logo strong {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .home-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .home-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .home-hero-img {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      margin: 6px 16px 0;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #cbd5e1;
+      box-shadow: 0 14px 30px rgba(12, 35, 64, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .home-hero-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .home-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,35,64,0.02) 35%, rgba(12,35,64,0.68) 100%);
+    }
+
+    .home-cta-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-navy {
+      width: 100%;
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(12, 35, 64, 0.3);
+      transition: 0.2s;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-white-glass {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      border: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ================= INNER APP HEADER ================= */
+    .app-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 16px;
+    }
+
+    .back-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .screen-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .pad-x {
+      padding: 0 20px;
+    }
+
+    .sub-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* ================= SCREEN 2: BOOK A LOCKER ================= */
+    .size-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .size-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .size-card.selected {
+      background: var(--blue-soft);
+      border-color: var(--blue-accent);
+    }
+
+    .size-card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bag-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .size-card.selected .bag-icon-box {
+      background: var(--navy);
+      color: white;
+    }
+
+    .size-texts strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .size-texts span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .size-card.selected .radio-dot {
+      border-color: var(--navy);
+    }
+
+    .size-card.selected .radio-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    .duration-select-box {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .duration-select-box select {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      width: 100%;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ================= SCREEN 3: PAYMENT ================= */
+    .card-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .summary-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pay-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pay-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .pay-item.selected {
+      border-color: var(--navy);
+      background: var(--blue-soft);
+    }
+
+    .pay-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pay-badge {
+      width: 28px;
+      height: 22px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* ================= SCREEN 4: YOUR LOCKER (QR) ================= */
+    .confirmed-banner {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .qr-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .locker-num-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 14px;
+    }
+
+    .qr-box-inner {
+      display: inline-flex;
+      padding: 12px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .pin-box-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .pin-digits {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    /* ================= SCREEN 5: MY BOOKING ================= */
+    .booking-top-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .active-tag {
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .details-table {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 6px 16px;
+      margin-bottom: 18px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-row span {
+      color: var(--text-muted);
+    }
+
+    .detail-row strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-outline-navy {
+      width: 100%;
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline-red {
+      width: 100%;
+      background: var(--white);
+      color: var(--red-text);
+      border: 1.5px solid var(--red-border);
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= BOTTOM TAB BAR ================= */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 10px 12px 14px;
+      z-index: 25;
+    }
+
+    .tab-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-item.active {
+      color: var(--navy);
+    }
+
+    .tab-item span.icon {
+      font-size: 18px;
+    }
+
+    /* Availability Modal */
+    .avail-sheet {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: flex-end;
+      z-index: 50;
+    }
+
+    .avail-sheet.open {
+      display: flex;
+    }
+
+    .sheet-body {
+      background: white;
+      width: 100%;
+      border-radius: 26px 26px 0 0;
+      padding: 22px 20px 28px;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <!-- Subtle Language Switcher -->
+    <div class="top-bar-mini">
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('en', this)">ENG</button>
+        <button class="lang-btn" onclick="setLang('hy', this)">ՀԱՅ</button>
+        <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+      </div>
+    </div>
+
+    <div class="screens">
+
+      <!-- ==================== 1. HOME SCREEN ==================== -->
+      <section id="screenHome" class="screen active">
+        <div class="home-header">
+          <div class="zvartnots-logo">
+            <span class="plane">✈️</span>
+            <strong>ZVARTNOTS</strong>
+          </div>
+          <h1 data-i18n="homeTitle">Leave Your<br>Luggage</h1>
+          <p data-i18n="homeSub">Safe. Simple. Anywhere you travel.</p>
+        </div>
+
+        <div class="home-hero-img">
+          <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=900&q=85" alt="Zvartnots Airport Terminal" />
+          <div class="home-hero-overlay"></div>
+
+          <div class="home-cta-stack">
+            <button class="btn-navy" onclick="openScreen('screenBook')" data-i18n="bookBtn">
+              Book a Locker
+            </button>
+            <button class="btn-white-glass" onclick="toggleAvail(true)" data-i18n="availBtn">
+              View Availability
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. BOOK A LOCKER ==================== -->
+      <section id="screenBook" class="screen">
+        <div class="app-nav-header">
+          <button class="back-circle" onclick="openScreen('screenHome')">‹</button>
+          <div class="screen-title" data-i18n="bookTitle">Book a Locker</div>
+          <div style="width:34px;"></div>
+        </div>
+
+        <div class="pad-x">
+          <span class="sub-label" data-i18n="selectSize">Select Size</span>
+
+          <div class="size-options" id="sizeOptions">
+            <!-- Rendered by JS -->
+          </div>
+
+          <span class="sub-label" data-i18n="selectDuration">Select Duration</span>
+          <div class="duration-select-box">
+            <span style="margin-right:10px;">🕒</span>
+            <select id="durationSelect" onchange="updatePrices()">
+              <option value="0.75" data-hours="3">3 Hours</option>
+              <option value="1" data-hours="6" selected>6 Hours</option>
+              <option value="1.5" data-hours="12">12 Hours</option>
+              <option value="2" data-hours="24">24 Hours (1 Day)</option>
+              <option value="3.5" data-hours="48">48 Hours (2 Days)</option>
+            </select>
+          </div>
+
+          <button class="btn-navy" onclick="openScreen('screenPayment')" data-i18n="continueBtn">
+            Continue
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PAYMENT ==================== -->
+      <section id="screenPayment" class="screen">
+        <div class="app-nav-header">
+          <button class="back-circle" onclick="openScreen('screenBook')">‹</button>
+          <div class="screen-title" data-i18n="paymentTitle">Payment</div>
+          <div style="width:34px;"></div>
+        </div>
+
+        <div class="pad-x">
+          <span class="sub-label" data-i18n="bookingSummary">Booking Summary</span>
+          <div class="card-box">
+            <div class="summary-header-row">
+              <div class="summary-left">
+                <div class="bag-icon-box" style="background:var(--navy); color:white;" id="sumBadge">M</div>
+                <div>
+                  <strong style="display:block; font-size:14px; color:var(--navy);" id="sumName">Medium Locker</strong>
+                  <span style="font-size:12px; color:var(--text-muted);" id="sumHours">6 Hours</span>
+                </div>
+              </div>
+              <strong style="font-size:15px; color:var(--navy);" id="sumPrice">3,000 AMD</strong>
+            </div>
+          </div>
+
+          <span class="sub-label" data-i18n="paymentMethod">Payment Method</span>
+          <div class="pay-list">
+            <div class="pay-item selected" data-method="Credit / Debit Card" onclick="pickPayment(this)">
+              <div class="pay-item-left">
+                <span class="pay-badge">💳</span>
+                <span>Credit / Debit Card</span>
+              </div>
+              <div class="radio-dot" style="border-color:var(--navy);"><span style="width:10px;height:10px;border-radius:50%;background:var(--navy);display:block;"></span></div>
+            </div>
+
+            <div class="pay-item" data-method="Apple Pay" onclick="pickPayment(this)">
+              <div class="pay-item-left">
+                <span class="pay-badge"></span>
+                <span>Apple Pay</span>
+              </div>
+              <div class="radio-dot"></div>
+            </div>
+
+            <div class="pay-item" data-method="Google Pay" onclick="pickPayment(this)">
+              <div class="pay-item-left">
+                <span class="pay-badge">G</span>
+                <span>Google Pay</span>
+              </div>
+              <div class="radio-dot"></div>
+            </div>
+
+            <div class="pay-item" data-method="Idram" onclick="pickPayment(this)">
+              <div class="pay-item-left">
+                <span class="pay-badge" style="color:#ea580c;">I</span>
+                <span>Idram</span>
+              </div>
+              <div class="radio-dot"></div>
+            </div>
+
+            <div class="pay-item" data-method="Telcell" onclick="pickPayment(this)">
+              <div class="pay-item-left">
+                <span class="pay-badge" style="color:#7e22ce;">T</span>
+                <span>Telcell</span>
+              </div>
+              <div class="radio-dot"></div>
+            </div>
+          </div>
+
+          <button class="btn-navy" onclick="confirmAndPay()">
+            <span data-i18n="payBtn">Pay</span> <span id="payButtonPrice">3,000 AMD</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 4. YOUR LOCKER (QR CODE) ==================== -->
+      <section id="screenQR" class="screen">
+        <div class="app-nav-header">
+          <button class="back-circle" onclick="openScreen('screenHome')">‹</button>
+          <div class="screen-title" data-i18n="yourLockerTitle">Your Locker</div>
+          <div style="width:34px;"></div>
+        </div>
+
+        <div class="pad-x">
+          <div class="confirmed-banner">
+            <span>✅</span>
+            <div>
+              <div data-i18n="confirmedTitle">Booking Confirmed</div>
+              <div style="font-size:11px; font-weight:500;" data-i18n="confirmedSub">Your locker is ready to use</div>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div style="font-size:12px; color:var(--text-muted); font-weight:600;" data-i18n="lockerNumberLbl">Locker Number</div>
+            <div class="locker-num-title" id="qrLockerNum">M12</div>
+
+            <div class="qr-box-inner">
+              <div id="qrcode"></div>
+            </div>
+
+            <p style="font-size:12px; color:var(--text-muted); max-width:220px; margin:0 auto;" data-i18n="scanHint">
+              Scan this code at the locker to open it
+            </p>
+          </div>
+
+          <div class="pin-box-card">
+            <div style="font-size:11px; color:var(--text-muted); font-weight:600;" data-i18n="pinHint">You can also use PIN code</div>
+            <div class="pin-digits" id="qrPinCode">4827</div>
+          </div>
+
+          <button class="btn-navy" onclick="openScreen('screenMyBooking')" data-i18n="viewDetailsBtn">
+            View Details
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 5. MY BOOKING ==================== -->
+      <section id="screenMyBooking" class="screen">
+        <div class="app-nav-header">
+          <button class="back-circle" onclick="openScreen('screenHome')">‹</button>
+          <div class="screen-title" data-i18n="myBookingTitle">My Booking</div>
+          <div style="width:34px;"></div>
+        </div>
+
+        <div class="pad-x" id="noBookingBlock" style="display:none; text-align:center; padding-top:40px;">
+          <div style="font-size:42px; margin-bottom:10px;">🧳</div>
+          <strong style="display:block; font-size:16px; color:var(--navy); margin-bottom:6px;" data-i18n="emptyTitle">No Active Reservation</strong>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;" data-i18n="emptyDesc">Book a locker at Zvartnots Airport in seconds.</p>
+          <button class="btn-navy" onclick="openScreen('screenBook')" data-i18n="bookBtn">Book a Locker</button>
+        </div>
+
+        <div class="pad-x" id="hasBookingBlock">
+          <div class="booking-top-card" onclick="openScreen('screenQR')" style="cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="bag-icon-box" style="background:var(--navy); color:white;" id="mbBadge">M</div>
+              <div>
+                <strong style="font-size:16px; color:var(--navy);" id="mbLockerNum">M12</strong>
+                <div style="font-size:11px; color:var(--blue-accent); font-weight:600;" data-i18n="tapQr">Tap to view QR / PIN</div>
+              </div>
+            </div>
+            <span class="active-tag">Active</span>
+          </div>
+
+          <div class="details-table">
+            <div class="detail-row">
+              <span data-i18n="lblSize">Size</span>
+              <strong id="mbSize">Medium</strong>
+            </div>
+            <div class="detail-row">
+              <span data-i18n="lblStart">Start time</span>
+              <strong id="mbStart">Nov 20, 2026, 10:00</strong>
+            </div>
+            <div class="detail-row">
+              <span data-i18n="lblEnd">End time</span>
+              <strong id="mbEnd">Nov 20, 2026, 16:00</strong>
+            </div>
+            <div class="detail-row">
+              <span data-i18n="lblDur">Duration</span>
+              <strong id="mbDur">6 Hours</strong>
+            </div>
+            <div class="detail-row">
+              <span data-i18n="lblPrice">Price</span>
+              <strong id="mbPrice">3,000 AMD</strong>
+            </div>
+          </div>
+
+          <button class="btn-outline-navy" onclick="extendBookingTime()" data-i18n="extendBtn">
+            Extend Time (+3 Hours)
+          </button>
+          <button class="btn-outline-red" onclick="endCurrentBooking()" data-i18n="endBtn">
+            End Booking
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Tab Navigation (Exact 3 tabs like screenshot) -->
+    <nav class="bottom-bar">
+      <button class="tab-item active" data-screen="screenHome" onclick="openScreen('screenHome')">
+        <span class="icon">⌂</span>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button class="tab-item" data-screen="screenMyBooking" onclick="openScreen('screenMyBooking')">
+        <span class="icon">🧾</span>
+        <span data-i18n="navBookings">My Bookings</span>
+      </button>
+      <button class="tab-item" data-screen="screenBook" onclick="openScreen('screenBook')">
+        <span class="icon">🧳</span>
+        <span data-i18n="navLockers">Lockers</span>
+      </button>
+    </nav>
+
+    <!-- View Availability Bottom Sheet -->
+    <div class="avail-sheet" id="availModal" onclick="toggleAvail(false)">
+      <div class="sheet-body" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <strong style="font-size:17px; color:var(--navy);" data-i18n="availSheetTitle">Zvartnots Live Availability</strong>
+          <button onclick="toggleAvail(false)" style="border:none; background:#f1f5f9; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;">
+          <div style="background:#f8fafc; padding:12px; border-radius:14px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Small (S)</strong>
+            <div style="font-size:12px; color:var(--green-text); font-weight:700;">8 lockers free</div>
+          </div>
+          <div style="background:#f8fafc; padding:12px; border-radius:14px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Medium (M)</strong>
+            <div style="font-size:12px; color:var(--green-text); font-weight:700;">6 lockers free</div>
+          </div>
+          <div style="background:#f8fafc; padding:12px; border-radius:14px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Large (L)</strong>
+            <div style="font-size:12px; color:var(--green-text); font-weight:700;">4 lockers free</div>
+          </div>
+          <div style="background:#f8fafc; padding:12px; border-radius:14px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Extra Large (XL)</strong>
+            <div style="font-size:12px; color:var(--green-text); font-weight:700;">2 lockers free</div>
+          </div>
+        </div>
+        <button class="btn-navy" onclick="toggleAvail(false); openScreen('screenBook');" data-i18n="bookBtn">
+          Book a Locker
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sizesData = [
+      { id: 'S', name: 'Small', desc: { en: 'Fits a backpack', hy: 'Ուսապարկի համար', ru: 'Для рюкзака' }, base6h: 2000 },
+      { id: 'M', name: 'Medium', desc: { en: 'Fits a suitcase', hy: '1 ստանդարտ ճամպրուկ', ru: 'Для чемодана' }, base6h: 3000 },
+      { id: 'L', name: 'Large', desc: { en: 'Fits a large suitcase', hy: 'Մեծ ճամպրուկի համար', ru: 'Для большого чемодана' }, base6h: 4500 },
+      { id: 'XL', name: 'Extra Large', desc: { en: 'Fits multiple bags', hy: 'Մի քանի պայուսակների համար', ru: 'Для нескольких сумок' }, base6h: 6000 }
+    ];
+
+    const translations = {
+      en: {
+        homeTitle: 'Leave Your\nLuggage',
+        homeSub: 'Safe. Simple. Anywhere you travel.',
+        bookBtn: 'Book a Locker',
+        availBtn: 'View Availability',
+        bookTitle: 'Book a Locker',
+        selectSize: 'Select Size',
+        selectDuration: 'Select Duration',
+        continueBtn: 'Continue',
+        paymentTitle: 'Payment',
+        bookingSummary: 'Booking Summary',
+        paymentMethod: 'Payment Method',
+        payBtn: 'Pay',
+        yourLockerTitle: 'Your Locker',
+        confirmedTitle: 'Booking Confirmed',
+        confirmedSub: 'Your locker is ready to use',
+        lockerNumberLbl: 'Locker Number',
+        scanHint: 'Scan this code at the locker to open it',
+        pinHint: 'You can also use PIN code',
+        viewDetailsBtn: 'View Details',
+        myBookingTitle: 'My Booking',
+        emptyTitle: 'No Active Reservation',
+        emptyDesc: 'Book a locker at Zvartnots Airport in seconds.',
+        tapQr: 'Tap to view QR / PIN',
+        lblSize: 'Size',
+        lblStart: 'Start time',
+        lblEnd: 'End time',
+        lblDur: 'Duration',
+        lblPrice: 'Price',
+        extendBtn: 'Extend Time (+3 Hours)',
+        endBtn: 'End Booking',
+        navHome: 'Home',
+        navBookings: 'My Bookings',
+        navLockers: 'Lockers',
+        availSheetTitle: 'Zvartnots Live Availability'
+      },
+      hy: {
+        homeTitle: 'Leave Your\nLuggage',
+        homeSub: 'Ապահով. Պարզ. Ամենուր, ուր ճամփորդում եք։',
+        bookBtn: 'Ամրագրել պահարան',
+        availBtn: 'Դիտել ազատ տեղերը',
+        bookTitle: 'Ամրագրել պահարան',
+        selectSize: 'Ընտրեք չափսը',
+        selectDuration: 'Ընտրեք տևողությունը',
+        continueBtn: 'Շարունակել',
+        paymentTitle: 'Վճարում',
+        bookingSummary: 'Ամրագրման ամփոփում',
+        paymentMethod: 'Վճարման եղանակ',
+        payBtn: 'Վճարել',
+        yourLockerTitle: 'Ձեր պահարանը',
+        confirmedTitle: 'Ամրագրումը հաստատված է',
+        confirmedSub: 'Ձեր պահարանը պատրաստ է օգտագործման',
+        lockerNumberLbl: 'Պահարանի համարը',
+        scanHint: 'Սկանավորեք կոդը պահարանի վրա՝ բացելու համար',
+        pinHint: 'Կարող եք նաև մուտքագրել PIN կոդը',
+        viewDetailsBtn: 'Դիտել մանրամասները',
+        myBookingTitle: 'Իմ ամրագրումը',
+        emptyTitle: 'Ակտիվ ամրագրում չկա',
+        emptyDesc: 'Ամրագրեք պահարան Զվարթնոց օդանավակայանում վայրկյանների ընթացքում։',
+        tapQr: 'Սեղմեք՝ QR / PIN տեսնելու համար',
+        lblSize: 'Չափս',
+        lblStart: 'Սկիզբ',
+        lblEnd: 'Ավարտ',
+        lblDur: 'Տևողություն',
+        lblPrice: 'Արժեք',
+        extendBtn: 'Երկարաձգել (+3 ժամ)',
+        endBtn: 'Ավարտել ամրագրումը',
+        navHome: 'Գլխավոր',
+        navBookings: 'Ամրագրում',
+        navLockers: 'Պահարաններ',
+        availSheetTitle: 'Զվարթնոց • Ազատ պահարաններ'
+      },
+      ru: {
+        homeTitle: 'Leave Your\nLuggage',
+        homeSub: 'Безопасно. Просто. Где бы вы ни путешествовали.',
+        bookBtn: 'Забронировать',
+        availBtn: 'Свободные ячейки',
+        bookTitle: 'Бронирование',
+        selectSize: 'Выберите размер',
+        selectDuration: 'Выберите длительность',
+        continueBtn: 'Продолжить',
+        paymentTitle: 'Оплата',
+        bookingSummary: 'Детали бронирования',
+        paymentMethod: 'Способ оплаты',
+        payBtn: 'Оплатить',
+        yourLockerTitle: 'Ваша ячейка',
+        confirmedTitle: 'Бронирование подтверждено',
+        confirmedSub: 'Ячейка готова к использованию',
+        lockerNumberLbl: 'Номер ячейки',
+        scanHint: 'Отсканируйте код на терминале, чтобы открыть ячейку',
+        pinHint: 'Или используйте PIN-код',
+        viewDetailsBtn: 'Подробнее',
+        myBookingTitle: 'Моё бронирование',
+        emptyTitle: 'Нет активных бронирований',
+        emptyDesc: 'Забронируйте ячейку в аэропорту Звартноц за секунды.',
+        tapQr: 'Нажмите, чтобы открыть QR / PIN',
+        lblSize: 'Размер',
+        lblStart: 'Начало',
+        lblEnd: 'Окончание',
+        lblDur: 'Длительность',
+        lblPrice: 'Цена',
+        extendBtn: 'Продлить (+3 часа)',
+        endBtn: 'Завершить',
+        navHome: 'Главная',
+        navBookings: 'Мои брони',
+        navLockers: 'Ячейки',
+        availSheetTitle: 'Звартноц • Свободные места'
+      }
+    };
+
+    let currentLang = 'en';
+    let selectedSizeId = 'M';
+    let selectedPayment = 'Credit / Debit Card';
+    let activeBooking = null;
+
+    function openScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-screen') === screenId);
+      });
+
+      if (screenId === 'screenPayment') updatePrices();
+      if (screenId === 'screenMyBooking') renderMyBooking();
+    }
+
+    function toggleAvail(open) {
+      document.getElementById('availModal').classList.toggle('open', open);
+    }
+
+    function renderSizeOptions() {
+      const wrap = document.getElementById('sizeOptions');
+      wrap.innerHTML = sizesData.map(s => `
+        <div class="size-card ${s.id === selectedSizeId ? 'selected' : ''}" onclick="chooseSize('${s.id}')">
+          <div class="size-card-left">
+            <div class="bag-icon-box">${s.id}</div>
+            <div class="size-texts">
+              <strong>${s.name}</strong>
+              <span>${s.desc[currentLang]}</span>
+            </div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      `).join('');
+    }
+
+    function chooseSize(id) {
+      selectedSizeId = id;
+      renderSizeOptions();
+      updatePrices();
+    }
+
+    function pickPayment(el) {
+      document.querySelectorAll('.pay-item').forEach(item => {
+        item.classList.remove('selected');
+        item.querySelector('.radio-dot').innerHTML = '';
+        item.querySelector('.radio-dot').style.borderColor = '#cbd5e1';
+      });
+      el.classList.add('selected');
+      const dot = el.querySelector('.radio-dot');
+      dot.style.borderColor = 'var(--navy)';
+      dot.innerHTML = '<span style="width:10px;height:10px;border-radius:50%;background:var(--navy);display:block;"></span>';
+      selectedPayment = el.getAttribute('data-method');
+    }
+
+    function getCalculatedPrice() {
+      const size = sizesData.find(s => s.id === selectedSizeId);
+      const mult = parseFloat(document.getElementById('durationSelect').value);
+      return Math.round((size.base6h * mult) / 100) * 100;
+    }
+
+    function updatePrices() {
+      const size = sizesData.find(s => s.id === selectedSizeId);
+      const durSelect = document.getElementById('durationSelect');
+      const hoursText = durSelect.selectedOptions[0].text;
+      const priceStr = getCalculatedPrice().toLocaleString() + ' AMD';
+
+      document.getElementById('sumBadge').textContent = size.id;
+      document.getElementById('sumName').textContent = `${size.name} Locker`;
+      document.getElementById('sumHours').textContent = hoursText;
+      document.getElementById('sumPrice').textContent = priceStr;
+      document.getElementById('payButtonPrice').textContent = priceStr;
+    }
+
+    function formatDateTime(dateObj) {
+      return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' +
+             dateObj.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function confirmAndPay() {
+      const size = sizesData.find(s => s.id === selectedSizeId);
+      const durSelect = document.getElementById('durationSelect');
+      const hours = parseInt(durSelect.selectedOptions[0].getAttribute('data-hours'), 10);
+      const now = new Date();
+      const end = new Date(now.getTime() + hours * 3600 * 1000);
+
+      activeBooking = {
+        sizeId: size.id,
+        sizeName: size.name,
+        lockerNum: size.id === 'M' ? 'M12' : `${size.id}${Math.floor(10 + Math.random() * 19)}`,
+        pin: size.id === 'M' ? '4827' : String(Math.floor(1000 + Math.random() * 9000)),
+        startStr: formatDateTime(now),
+        endTimestamp: end.getTime(),
+        hours: hours,
+        price: getCalculatedPrice()
+      };
+
+      localStorage.setItem('lyl_exact_booking', JSON.stringify(activeBooking));
+      renderQRScreen();
+      openScreen('screenQR');
+    }
+
+    function renderQRScreen() {
+      if (!activeBooking) return;
+      document.getElementById('qrLockerNum').textContent = activeBooking.lockerNum;
+      document.getElementById('qrPinCode').textContent = activeBooking.pin;
+
+      const qrEl = document.getElementById('qrcode');
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, {
+        text: `ZVARTNOTS-LOCKER:${activeBooking.lockerNum}|PIN:${activeBooking.pin}`,
+        width: 146,
+        height: 146,
+        colorDark: "#0c2340",
+        colorLight: "#ffffff"
+      });
+    }
+
+    function renderMyBooking() {
+      const emptyEl = document.getElementById('noBookingBlock');
+      const hasEl = document.getElementById('hasBookingBlock');
+
+      if (!activeBooking) {
+        emptyEl.style.display = 'block';
+        hasEl.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      hasEl.style.display = 'block';
+
+      document.getElementById('mbBadge').textContent = activeBooking.sizeId;
+      document.getElementById('mbLockerNum').textContent = activeBooking.lockerNum;
+      document.getElementById('mbSize').textContent = activeBooking.sizeName;
+      document.getElementById('mbStart').textContent = activeBooking.startStr;
+      document.getElementById('mbEnd').textContent = formatDateTime(new Date(activeBooking.endTimestamp));
+      document.getElementById('mbDur').textContent = `${activeBooking.hours} Hours`;
+      document.getElementById('mbPrice').textContent = `${activeBooking.price.toLocaleString()} AMD`;
+    }
+
+    function extendBookingTime() {
+      if (!activeBooking) return;
+      activeBooking.hours += 3;
+      activeBooking.endTimestamp += 3 * 3600 * 1000;
+      activeBooking.price += 1500;
+      localStorage.setItem('lyl_exact_booking', JSON.stringify(activeBooking));
+      renderMyBooking();
+    }
+
+    function endCurrentBooking() {
+      activeBooking = null;
+      localStorage.removeItem('lyl_exact_booking');
+      renderMyBooking();
+    }
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key].replace('\n', '<br>');
+        }
+      });
+
+      renderSizeOptions();
+    }
+
+    // Init
+    const saved = localStorage.getItem('lyl_exact_booking');
+    if (saved) {
+      activeBooking = JSON.parse(saved);
+    }
+
+    renderSizeOptions();
+    updatePrices();
+    if (activeBooking) {
+      renderQRScreen();
+      renderMyBooking();
+    }
+  </script>
+</body>
+</html>
